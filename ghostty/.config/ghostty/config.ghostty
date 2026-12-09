@@ -1,0 +1,55 @@
+# ==============================================================================
+# Ghostty config
+# Docs: https://ghostty.org/docs/config/reference
+# Reload with cmd+shift+, (some options only apply to new windows)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Shell
+# ------------------------------------------------------------------------------
+# Run the system zsh as a login shell (loads ~/.zprofile and ~/.zlogin too)
+command = /bin/zsh -l
+
+# ------------------------------------------------------------------------------
+# Appearance
+# ------------------------------------------------------------------------------
+theme = Catppuccin Mocha
+font-size = 19
+
+# Blur behind the window (only visible if background-opacity is below 1)
+background-opacity = 0.75
+background-blur-radius = 20
+
+# GLSL shader for effects (path is relative to this file)
+custom-shader = shaders/space.glsl
+
+# ------------------------------------------------------------------------------
+# Window
+# ------------------------------------------------------------------------------
+window-decoration = true
+window-padding-x = 10
+window-padding-y = 10
+
+# ------------------------------------------------------------------------------
+# macOS
+# ------------------------------------------------------------------------------
+# Use Option as Alt/Meta (for shell shortcuts like alt+b / alt+f)
+macos-option-as-alt = left
+macos-icon = blueprint
+
+macos-auto-secure-input = true
+macos-secure-input-indication = true
+
+# ------------------------------------------------------------------------------
+# Input & Behavior
+# ------------------------------------------------------------------------------
+mouse-hide-while-typing = true
+scrollback-limit = 100000000
+copy-on-select = clipboard
+
+# ------------------------------------------------------------------------------
+# Typography & Font Features
+# ------------------------------------------------------------------------------
+font-feature = +liga # transforms => != etc into single glyphs
+font-feature = +calt # contextual alternatives
+font-feature = +dlig # discretionary ligatures (disabled by default in 1.2.0)

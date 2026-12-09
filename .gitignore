@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Credentials and secrets
+.env
+.env.*
+**/*secret*
+**/*credential*
+**/*token*
+
+# Temporary files
+*.log
+*.swp
+*.swo
