@@ -2,9 +2,14 @@ return {
     "catppuccin/nvim",
     priority = 1000,
     config = function ()
-
         require("catppuccin").setup({
             flavour = "mocha",
+
+            transparent_background = true,
+            float = {
+                transparent = true,
+            },
+
             integrations = {
                 cmp = true,
                 gitsigns = true,
@@ -15,15 +20,9 @@ return {
                     indentscope_color = "",
                 },
             },
-            highlight_overrides = {
-                mocha = function(mocha)
-                    return {
-                        NvimTreeNormal = { bg = mocha.none },
-                    }
-            end,
-    },
         })
 
         vim.cmd("colorscheme catppuccin-nvim")
+    
     end
 }
