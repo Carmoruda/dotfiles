@@ -11,7 +11,7 @@ return {
 
         nvimtree.setup({
             view = {
-                width = 50,
+                width = 30,
                 relativenumber = true,
             },
       

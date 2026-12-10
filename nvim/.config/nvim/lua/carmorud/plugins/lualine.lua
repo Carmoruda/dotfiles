@@ -9,6 +9,9 @@ return {
         lualine.setup({
             options = {
                 theme = "catppuccin-mocha",
+                disabled_filetypes = {
+                    statusline = { "NvimTree" },
+                },
             },
             sections = {
                 lualine_x = {

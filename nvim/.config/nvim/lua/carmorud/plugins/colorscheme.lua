@@ -20,6 +20,11 @@ return {
                     indentscope_color = "",
                 },
             },
+            custom_highlights = function(colors)
+                return {
+                    NvimTreeStatuslineNc = { fg = colors.surface1, bg = colors.none },
+                }
+            end,
         })
 
         vim.cmd("colorscheme catppuccin-nvim")
