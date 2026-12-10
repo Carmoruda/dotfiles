@@ -1,5 +1,4 @@
- 
-<h1 align="center">
+ <h1 align="center">
   Carmoruda Dotfiles
 </h1>
 
@@ -8,11 +7,11 @@
 </p>
 
 <p align="center">
-  Powered by Neovim, Ghostty, Fastfetch, and GNU Stow.
+  Powered by Neovim, Ghostty and GNU Stow.
 </p>
 
 <div align="center">
-  <img alt="GitHub Repo Stars" src="https://img.shields.io/github/stars/carmoruda/dotfiles?logo=riseup&style=for-the-badge&color=f9e2af&logoColor=D9E0EE&labelColor=1e1e2e"></a>
+  <img alt="GitHub Repo Stars" src="https://img.shields.io/github/stars/carmoruda/dotfiles?logo=riseup&style=for-the-badge&color=f9e2af&logoColor=D9E0EE&labelColor=1e1e2e">
   <img alt="GitHub repo forks" src="https://img.shields.io/github/forks/carmoruda/dotfiles?logo=stackblitz&style=for-the-badge&color=74c7ec&logoColor=D9E0EE&labelColor=1e1e2e">
   <img alt="GitHub repo open issues" src="https://img.shields.io/github/issues/carmoruda/dotfiles?logo=podcast-index&style=for-the-badge&color=eba0ac&logoColor=D9E0EE&labelColor=1e1e2e">
   <img alt="GitHub repo pull requests" src="https://img.shields.io/github/issues-pr/carmoruda/dotfiles?logo=devbox&style=for-the-badge&color=b4befe&logoColor=D9E0EE&labelColor=1e1e2e">
@@ -34,7 +33,7 @@ All configurations are managed with [GNU Stow](https://www.gnu.org/software/stow
 | **Operating System** | [macOS](https://www.apple.com/macos/) |
 | **Package Manager** | [Homebrew](https://brew.sh/) |
 | **Terminal Emulator** | [Ghostty](https://ghostty.org/) |
-| **Text Editor** |	[Neovim](https://neovim.io/) |
+| **Text Editor** | [Neovim](https://neovim.io/) |
 
 ## Installation
 
@@ -43,11 +42,11 @@ All configurations are managed with [GNU Stow](https://www.gnu.org/software/stow
 
 Make sure you have [Homebrew](https://brew.sh/) and [Git](https://git-scm.com/) installed.
 
-1. Install GNU (stow):
+1. Install GNU Stow:
     ```bash
     brew install stow
     ```
-2. Clone the dotfiles intro your home directory:
+2. Clone the dotfiles into your home directory:
     ```bash
     git clone https://github.com/carmoruda/dotfiles.git ~/dotfiles
     cd ~/dotfiles
@@ -61,7 +60,13 @@ Make sure you have [Homebrew](https://brew.sh/) and [Git](https://git-scm.com/) 
         ```bash
         stow -v -t ~ nvim ghostty
         ```
+
     The configurations will now be accessible through their usual paths in `~/.config/`, while the actual files remain in `~/dotfiles/`.
+
+4. Install required tools:
+    ```bash
+    brew install tree-sitter-cli ripgrep
+    ```
 
 ## Repository Structure
 
@@ -92,10 +97,13 @@ dotfiles/
 │                       ├── alpha.lua
 │                       ├── colorscheme.lua
 │                       ├── init.lua
+│                       ├── lualine.lua
 │                       ├── markdown-preview.lua
 │                       ├── markview.lua
 │                       ├── nvim-tree.lua
 │                       ├── telescope.lua
+│                       ├── treesitter.lua
+│                       ├── vim-maximizer.lua
 │                       └── which-key.lua
 └── README.md
 ```
