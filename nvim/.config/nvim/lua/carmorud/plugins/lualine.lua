@@ -18,7 +18,6 @@ return {
                         color = { fg = "#fab387" },
                     },
                     { "encoding" },
-                    { "fileformat" },
                     { "filetype" },
                 },
             },
