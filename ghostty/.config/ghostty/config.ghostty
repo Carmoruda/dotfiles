@@ -10,6 +10,9 @@
 # Run the system zsh as a login shell (loads ~/.zprofile and ~/.zlogin too)
 command = /bin/zsh -l
 
+# On SSH, copy Ghostty's terminfo to the remote host
+shell-integration-features = ssh-terminfo,ssh-env
+
 # ------------------------------------------------------------------------------
 # Appearance
 # ------------------------------------------------------------------------------
@@ -18,7 +21,7 @@ font-size = 19
 
 # Blur behind the window (only visible if background-opacity is below 1)
 background-opacity = 0.75
-background-blur-radius = 20
+background-blur = 20
 
 # GLSL shader for effects (path is relative to this file)
 custom-shader = shaders/space.glsl
@@ -26,7 +29,7 @@ custom-shader = shaders/space.glsl
 # ------------------------------------------------------------------------------
 # Window
 # ------------------------------------------------------------------------------
-window-decoration = true
+window-decoration = auto
 window-padding-x = 10
 window-padding-y = 10
 
@@ -50,6 +53,11 @@ copy-on-select = clipboard
 # ------------------------------------------------------------------------------
 # Typography & Font Features
 # ------------------------------------------------------------------------------
-font-feature = +liga # transforms => != etc into single glyphs
-font-feature = +calt # contextual alternatives
-font-feature = +dlig # discretionary ligatures (disabled by default in 1.2.0)
+# transforms => != etc into single glyphs
+font-feature = +liga
+
+# contextual alternatives
+font-feature = +calt 
+
+# discretionary ligatures
+font-feature = +dlig
