@@ -51,9 +51,11 @@ return {
         vim.api.nvim_create_autocmd("FileType", {
             callback = function()
                 -- Enable highlighting and disable regex syntax
-                pcall(vim.treesitter.start)
-                -- Enable treesitter indentation
-                vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                local ok = pcall(vim.treesitter.start)
+                -- Enable treesitter indentation only if a parser was found
+                if ok then
+                    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                end
             end,
         })
     end,

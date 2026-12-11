@@ -42,10 +42,12 @@ All configurations are managed with [GNU Stow](https://www.gnu.org/software/stow
 
 Make sure you have [Homebrew](https://brew.sh/) and [Git](https://git-scm.com/) installed.
 
-1. Install GNU Stow:
+1. Install the required tools (Neovim 0.11 or newer is required):
     ```bash
-    brew install stow
+    brew install neovim stow tree-sitter-cli ripgrep node
+    brew install --cask ghostty
     ```
+    A C compiler and `make` are also needed (Xcode Command Line Tools: `xcode-select --install`). Neovim plugins use them to build `telescope-fzf-native` and LuaSnip's `jsregexp`. Node is used by `markdown-preview`.
 2. Clone the dotfiles into your home directory:
     ```bash
     git clone https://github.com/carmoruda/dotfiles.git ~/dotfiles
@@ -63,10 +65,7 @@ Make sure you have [Homebrew](https://brew.sh/) and [Git](https://git-scm.com/) 
 
     The configurations will now be accessible through their usual paths in `~/.config/`, while the actual files remain in `~/dotfiles/`.
 
-4. Install required tools:
-    ```bash
-    brew install tree-sitter-cli ripgrep
-    ```
+4. Open Neovim. [lazy.nvim](https://github.com/folke/lazy.nvim) installs the plugins on first start.
 
 ## Repository Structure
 
@@ -95,11 +94,14 @@ dotfiles/
 │                   ├── lazy.lua
 │                   └── plugins/
 │                       ├── alpha.lua
+│                       ├── auto-session.lua
 │                       ├── colorscheme.lua
+│                       ├── indent-blankline.lua
 │                       ├── init.lua
 │                       ├── lualine.lua
 │                       ├── markdown-preview.lua
 │                       ├── markview.lua
+│                       ├── nvim-cmp.lua
 │                       ├── nvim-tree.lua
 │                       ├── telescope.lua
 │                       ├── treesitter.lua

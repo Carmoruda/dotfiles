@@ -5,6 +5,7 @@ return {
     dependencies = {
         "hrsh7th/cmp-buffer",           -- Autocompletion source for words in open buffers
         "hrsh7th/cmp-path",             -- Autocompletion source for filesystem paths
+        "hrsh7th/cmp-nvim-lsp",         -- Autocompletion source for language server suggestions
         {
 	        "L3MON4D3/LuaSnip",         -- Snippet engine for creating and expanding code snippets
 	        version = "v2.*",
