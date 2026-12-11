@@ -31,7 +31,7 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
 -- Setup lazy.nvim
-require("lazy").setup( { { import = "carmorud.plugins" } }, {    
+require("lazy").setup( { { import = "carmorud.plugins" }, { import = "carmorud.plugins.lsp" } }, {    
     checker = {
         enabled = true,
         notify = false,
