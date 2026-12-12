@@ -43,17 +43,21 @@ All configurations are managed with [GNU Stow](https://www.gnu.org/software/stow
 
 Make sure you have [Homebrew](https://brew.sh/) and [Git](https://git-scm.com/) installed.
 
-1. Install the required tools (Neovim 0.11 or newer is required):
+1. Clone the dotfiles into your home directory:
    ```bash
-   brew install neovim stow tree-sitter-cli ripgrep node pygments lazygit
-   brew install --cask ghostty
+   git clone https://github.com/carmoruda/dotfiles.git ~/dotfiles
+   cd ~/dotfiles
    ```
-   A C compiler and `make` are also needed (Xcode Command Line Tools: `xcode-select --install`). Neovim plugins use them to build `telescope-fzf-native` and LuaSnip's `jsregexp`. Node is used by `markdown-preview`. `pygments` is needed by the Oh My Zsh `colorize` plugin, and `lazygit` by the `<leader>gl` Neovim keymap.
-2. Install [Oh My Zsh](https://ohmyz.sh/) without replacing the `.zshrc` from this repository:
+2. Install the tools with the [Brewfile](brew/.local/etc/Brewfile). Review it first, because it lists my personal applications and fonts too:
+   ```bash
+   brew bundle --file ~/dotfiles/brew/.local/etc/Brewfile
+   ```
+   This installs Neovim (0.11 or newer is required), Stow, Ghostty, Lazygit, `pygments` and the other tools. A C compiler and `make` are also needed (Xcode Command Line Tools: `xcode-select --install`). Neovim plugins use them to build `telescope-fzf-native` and LuaSnip's `jsregexp`. Node is used by `markdown-preview`, `pygments` by the Oh My Zsh `colorize` plugin, and Lazygit by the `<leader>gl` Neovim keymap.
+3. Install [Oh My Zsh](https://ohmyz.sh/) without replacing the `.zshrc` from this repository:
    ```bash
    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --keep-zshrc
    ```
-3. Install the Powerlevel10k theme and the custom Zsh plugins:
+4. Install the Powerlevel10k theme and the custom Zsh plugins:
    ```bash
    git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
    git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
@@ -61,50 +65,59 @@ Make sure you have [Homebrew](https://brew.sh/) and [Git](https://git-scm.com/) 
    git clone https://github.com/zsh-users/zsh-history-substring-search ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-history-substring-search
    git clone --depth=1 https://github.com/marlonrichert/zsh-autocomplete.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autocomplete
    ```
-4. Install the **MesloLGS NF** font, which Powerlevel10k uses for its icons:
-
-   ```bash
-   brew install --cask font-meslo-for-powerlevel10k
-   ```
-
-5. Clone the dotfiles into your home directory:
-   ```bash
-   git clone https://github.com/carmoruda/dotfiles.git ~/dotfiles
-   cd ~/dotfiles
-   ```
-6. Back up any existing `~/.zshrc` and `~/.p10k.zsh`, because Stow cannot replace real files:
+5. Back up any existing `~/.zshrc` and `~/.p10k.zsh`, because Stow cannot replace real files:
    ```bash
    mv ~/.zshrc ~/.zshrc.bak
    mv ~/.p10k.zsh ~/.p10k.zsh.bak
    ```
-7. Use GNU Stow to link the configurations to their expected locations.
+6. Use GNU Stow to link the configurations to their expected locations.
    1. First, perform a dry run to check for conflicts:
       ```bash
-      stow -n -v -t ~ nvim ghostty zsh
+      stow -n -v -t ~ nvim ghostty zsh brew
       ```
    2. If there are no conflicts, create the links:
       ```bash
-      stow -v -t ~ nvim ghostty zsh
+      stow -v -t ~ nvim ghostty zsh brew
       ```
 
-   The configurations will now be accessible through their usual paths (`~/.config/` for Neovim and Ghostty, `~/.zshrc` and `~/.p10k.zsh` for Zsh), while the actual files remain in `~/dotfiles/`.
+   The configurations will now be accessible through their usual paths (`~/.config/` for Neovim and Ghostty, `~/.zshrc` and `~/.p10k.zsh` for Zsh, `~/.local/` for the Homebrew files), while the actual files remain in `~/dotfiles/`.
 
-8. Open a new terminal to load the Zsh configuration.
-9. Open Neovim. [lazy.nvim](https://github.com/folke/lazy.nvim) installs the plugins on first start, and Mason installs the language servers, formatters and linters.
+7. Open a new terminal to load the Zsh configuration. This also puts `~/.local/bin` on your `PATH`, so the `brew-up` command works (see [Homebrew](#homebrew)).
+8. Open Neovim. [lazy.nvim](https://github.com/folke/lazy.nvim) installs the plugins on first start, and Mason installs the language servers, formatters and linters.
+
+## Homebrew
+
+The `brew` package links two files:
+
+| File                | Link                  | Purpose                                                                 |
+| ------------------- | --------------------- | ----------------------------------------------------------------------- |
+| `Brewfile`          | `~/.local/etc/Brewfile` | The list of taps, casks and formulae, grouped into sections.            |
+| `brew-up`           | `~/.local/bin/brew-up`  | Installs, upgrades and cleans up the packages in the Brewfile.          |
+
+`brew-up` becomes available once Stow has linked it into `~/.local/bin` and you open a new terminal. `.zshrc` adds that folder to your `PATH`. If the command is not found, check that `~/.local/bin/brew-up` exists and is executable (`chmod +x ~/dotfiles/brew/.local/bin/brew-up`).
+
+```bash
+brew-up           # install, upgrade and clean up; previews what is not in the Brewfile
+brew-up --prune   # also uninstall everything that is not in the Brewfile
+```
+
+The script asks for your password once at the start, because some casks need `sudo`.
+
+> [!WARNING]
+> `brew-up --prune` uninstalls every package that is **not** listed in the Brewfile. Check the preview from `brew-up` first.
 
 ## Neovim Language Tools
 
-[Mason](https://github.com/mason-org/mason.nvim) installs the language servers, formatters and linters listed in `plugins/lsp/mason.lua`. Mason builds some of them with other tools, so install the ones you need first, or those packages fail to install.
+[Mason](https://github.com/mason-org/mason.nvim) installs the language servers, formatters and linters listed in `plugins/lsp/mason.lua`. Mason builds some of them with other tools, so install the ones you need first, or those packages fail to install. The Brewfile already includes Node.js, Python, Java, .NET and `tfenv`, so step 2 of the installation covers them.
 
 | Needed tool                           | Used by                                                                                                                                               | Install                                 |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
 | `git`, `curl`, `unzip`, `tar`, `gzip` | Mason itself                                                                                                                                          | Included with macOS and the Xcode tools |
-| Node.js and `npm`                     | `bashls`, `dockerls`, `docker_compose_language_service`, `yamlls`, `html`, `cssls`, `jsonls`, `vtsls`, `eslint`, `ansiblels`, `prettier`, `stylelint` | `brew install node`                     |
-| Python 3 and `pip`                    | `basedpyright`, `ruff`, `clang-format`, `ansible-lint`                                                                                                | `brew install python`                   |
-| Java runtime                          | `google-java-format`, `java_language_server`                                                                                                          | `brew install openjdk`                  |
-| .NET SDK                              | `csharp_ls`, `csharpier`                                                                                                                              | `brew install dotnet`                   |
-| Go                                    | `dockerfmt`                                                                                                                                           | `brew install go`                       |
-| Terraform                             | `terraform_fmt` (formatting on save)                                                                                                                  | `brew install terraform`                |
+| Node.js and `npm`                     | `bashls`, `dockerls`, `docker_compose_language_service`, `yamlls`, `html`, `cssls`, `jsonls`, `vtsls`, `eslint`, `ansiblels`, `prettier`, `stylelint` | In the Brewfile: `node`                 |
+| Python 3 and `pip`                    | `basedpyright`, `ruff`, `clang-format`, `ansible-lint`                                                                                                | In the Brewfile: `python@3.15`          |
+| Java runtime                          | `google-java-format`                                                                                                          | In the Brewfile: `openjdk`              |
+| .NET SDK                              | `csharp_ls`, `csharpier`                                                                                                                              | In the Brewfile: `dotnet`               |
+| Terraform                             | `terraform_fmt` (formatting on save)                                                                                                                  | In the Brewfile: `tfenv`, then `tfenv install latest && tfenv use latest` |
 
 The other tools (`stylua`, `shfmt`, `shellcheck`, `hadolint`, `tflint`, `clangd`, `lua_ls`, `terraformls`) are single programs and need nothing extra.
 
@@ -122,6 +135,12 @@ Each application is organized as an independent Stow package.
 ```bash
 dotfiles/
 ├── .gitignore
+├── brew/
+│   └── .local/
+│       ├── bin/
+│       │   └── brew-up
+│       └── etc/
+│           └── Brewfile
 ├── ghostty/
 │   └── .config/
 │       └── ghostty/

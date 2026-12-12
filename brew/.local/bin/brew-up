@@ -1,0 +1,137 @@
+#!/usr/bin/env bash
+
+################################################################################
+# INSTALL/FRESHEN HOMEBREW PACKAGES
+# Usage: brew-up [--prune]
+#   --prune   Also uninstall (and zap) anything NOT listed in the Brewfile.
+#             Without it, only a preview of what would be removed is shown.
+################################################################################
+
+# Bash Options
+set -eu
+set -o pipefail
+
+# ------------------------------------------------------------------------------
+# FUNCTIONS
+# ------------------------------------------------------------------------------
+
+function _install {
+  echo "Running brew-bundle-install [1]"
+  brew bundle install --verbose --no-upgrade || true
+  echo "Running brew-bundle-install [2]"
+  brew bundle install --verbose --no-upgrade || true
+  echo "Running brew-bundle-install [3]"
+  brew bundle install --verbose --no-upgrade || return 1
+
+  return 0
+}
+
+function _upgrade {
+  echo "Running brew-upgrade [1]"
+  brew upgrade || true
+  echo "Running brew-upgrade [2]"
+  brew upgrade || true
+  echo "Running brew-upgrade [3]"
+  brew upgrade || return 1
+
+  return 0
+}
+
+function _cleanup {
+  echo "Running brew-autoremove [1]"
+  brew autoremove || true
+  echo "Running brew-autoremove [2]"
+  brew autoremove || true
+  echo "Running brew-autoremove [3]"
+  brew autoremove || return 1
+
+  if [[ "${prune}" -eq 1 ]]; then
+    echo "Running brew-bundle-cleanup [1]"
+    brew bundle cleanup --force --zap || true
+    echo "Running brew-bundle-cleanup [2]"
+    brew bundle cleanup --force --zap || true
+    echo "Running brew-bundle-cleanup [3]"
+    brew bundle cleanup --force --zap || return 1
+  else
+    echo "Running brew-bundle-cleanup (preview only, use --prune to remove)"
+    brew bundle cleanup || true
+  fi
+
+  echo "Running brew-cleanup [1]"
+  brew cleanup --prune=all || true
+  echo "Running brew-cleanup [2]"
+  brew cleanup --prune=all || true
+  echo "Running brew-cleanup [3]"
+  brew cleanup --prune=all || return 1
+
+  return 0
+}
+
+# ------------------------------------------------------------------------------
+# MAIN
+# ------------------------------------------------------------------------------
+
+# Parse Options
+prune=0
+if [[ "${1:-}" == "--prune" ]]; then
+  prune=1
+fi
+
+# Setup Brew Configs
+# https://docs.brew.sh/Manpage#environment
+export HOMEBREW_BUNDLE_FILE="${HOME}/.local/etc/Brewfile"
+export HOMEBREW_NO_ANALYTICS=1
+export HOMEBREW_NO_AUTO_UPDATE=1
+
+# Find Homebrew Install
+brew_binary=""
+
+if command -v "brew" > /dev/null 2>&1; then
+  brew_binary=$(command -v "brew")
+else
+  for _bip in \
+    "/home/linuxbrew/.linuxbrew/bin/brew" \
+    "/opt/homebrew/bin/brew" \
+    "/usr/local/bin/brew"; do
+    if test -x "${_bip}"; then
+      brew_binary="${_bip}"
+      break
+    fi
+  done
+fi
+
+if [[ -n "${brew_binary}" ]]; then
+  echo "Found 'brew': ${brew_binary}"
+else
+  echo "Unable to find 'brew'" >&2
+  exit 1
+fi
+
+# Initialize shell
+eval "$("${brew_binary}" shellenv)"
+
+# Test Brewfile
+if test -f "${HOMEBREW_BUNDLE_FILE}"; then
+  echo "Using Brewfile: ${HOMEBREW_BUNDLE_FILE}"
+  brew bundle list > /dev/null
+else
+  echo "Unable to find ${HOMEBREW_BUNDLE_FILE}" >&2
+  exit 1
+fi
+
+# Ask for sudo up front (some casks need it), so the run doesn't stall
+sudo -v
+
+# Do stuff
+brew update \
+  && _install \
+  && _upgrade \
+  && _cleanup \
+  && brew bundle check --verbose \
+  || { echo "brew-up failed" >&2; exit 1;}
+
+# Done
+exit 0
+
+################################################################################
+
