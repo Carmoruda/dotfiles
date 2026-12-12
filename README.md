@@ -28,12 +28,13 @@ All configurations are managed with [GNU Stow](https://www.gnu.org/software/stow
 
 ## Configuration
 
-| Component             | Software                              |
-| --------------------- | ------------------------------------- |
-| **Operating System**  | [macOS](https://www.apple.com/macos/) |
-| **Package Manager**   | [Homebrew](https://brew.sh/)          |
-| **Terminal Emulator** | [Ghostty](https://ghostty.org/)       |
-| **Text Editor**       | [Neovim](https://neovim.io/)          |
+| Component             | Software                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **Operating System**  | [macOS](https://www.apple.com/macos/)                                                                                     |
+| **Package Manager**   | [Homebrew](https://brew.sh/)                                                                                              |
+| **Terminal Emulator** | [Ghostty](https://ghostty.org/)                                                                                           |
+| **Shell**             | [Zsh](https://www.zsh.org/), [Oh My Zsh](https://ohmyz.sh/) and [Powerlevel10k](https://github.com/romkatv/powerlevel10k) |
+| **Text Editor**       | [Neovim](https://neovim.io/)                                                                                              |
 
 ## Installation
 
@@ -44,28 +45,52 @@ Make sure you have [Homebrew](https://brew.sh/) and [Git](https://git-scm.com/) 
 
 1. Install the required tools (Neovim 0.11 or newer is required):
    ```bash
-   brew install neovim stow tree-sitter-cli ripgrep node jesseduffield/lazygit/lazygit
+   brew install neovim stow tree-sitter-cli ripgrep node pygments lazygit
    brew install --cask ghostty
    ```
-   A C compiler and `make` are also needed (Xcode Command Line Tools: `xcode-select --install`). Neovim plugins use them to build `telescope-fzf-native` and LuaSnip's `jsregexp`. Node is used by `markdown-preview`.
-2. Clone the dotfiles into your home directory:
+   A C compiler and `make` are also needed (Xcode Command Line Tools: `xcode-select --install`). Neovim plugins use them to build `telescope-fzf-native` and LuaSnip's `jsregexp`. Node is used by `markdown-preview`. `pygments` is needed by the Oh My Zsh `colorize` plugin, and `lazygit` by the `<leader>gl` Neovim keymap.
+2. Install [Oh My Zsh](https://ohmyz.sh/) without replacing the `.zshrc` from this repository:
+   ```bash
+   sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --keep-zshrc
+   ```
+3. Install the Powerlevel10k theme and the custom Zsh plugins:
+   ```bash
+   git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
+   git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+   git clone https://github.com/zsh-users/zsh-syntax-highlighting ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
+   git clone https://github.com/zsh-users/zsh-history-substring-search ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-history-substring-search
+   git clone --depth=1 https://github.com/marlonrichert/zsh-autocomplete.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autocomplete
+   ```
+4. Install the **MesloLGS NF** font, which Powerlevel10k uses for its icons:
+
+   ```bash
+   brew install --cask font-meslo-for-powerlevel10k
+   ```
+
+5. Clone the dotfiles into your home directory:
    ```bash
    git clone https://github.com/carmoruda/dotfiles.git ~/dotfiles
    cd ~/dotfiles
    ```
-3. Use GNU Stow to link the configurations to their expected locations.
+6. Back up any existing `~/.zshrc` and `~/.p10k.zsh`, because Stow cannot replace real files:
+   ```bash
+   mv ~/.zshrc ~/.zshrc.bak
+   mv ~/.p10k.zsh ~/.p10k.zsh.bak
+   ```
+7. Use GNU Stow to link the configurations to their expected locations.
    1. First, perform a dry run to check for conflicts:
       ```bash
-      stow -n -v -t ~ nvim ghostty
+      stow -n -v -t ~ nvim ghostty zsh
       ```
    2. If there are no conflicts, create the links:
       ```bash
-      stow -v -t ~ nvim ghostty
+      stow -v -t ~ nvim ghostty zsh
       ```
 
-   The configurations will now be accessible through their usual paths in `~/.config/`, while the actual files remain in `~/dotfiles/`.
+   The configurations will now be accessible through their usual paths (`~/.config/` for Neovim and Ghostty, `~/.zshrc` and `~/.p10k.zsh` for Zsh), while the actual files remain in `~/dotfiles/`.
 
-4. Open Neovim. [lazy.nvim](https://github.com/folke/lazy.nvim) installs the plugins on first start.
+8. Open a new terminal to load the Zsh configuration.
+9. Open Neovim. [lazy.nvim](https://github.com/folke/lazy.nvim) installs the plugins on first start, and Mason installs the language servers, formatters and linters.
 
 ## Repository Structure
 
@@ -95,17 +120,33 @@ dotfiles/
 │                   └── plugins/
 │                       ├── alpha.lua
 │                       ├── auto-session.lua
+│                       ├── autopairs.lua
 │                       ├── colorscheme.lua
+│                       ├── comment.lua
+│                       ├── formatting.lua
+│                       ├── gitsigns.lua
 │                       ├── indent-blankline.lua
 │                       ├── init.lua
+│                       ├── lazygit.lua
+│                       ├── linting.lua
+│                       ├── lsp/
+│                       │   ├── lsp.lua
+│                       │   └── mason.lua
 │                       ├── lualine.lua
 │                       ├── markdown-preview.lua
 │                       ├── markview.lua
 │                       ├── nvim-cmp.lua
 │                       ├── nvim-tree.lua
+│                       ├── substitute.lua
+│                       ├── surround.lua
 │                       ├── telescope.lua
+│                       ├── todo-comments.lua
 │                       ├── treesitter.lua
+│                       ├── trouble.lua
 │                       ├── vim-maximizer.lua
 │                       └── which-key.lua
+├── zsh/
+│   ├── .p10k.zsh
+│   └── .zshrc
 └── README.md
 ```

@@ -16,7 +16,7 @@ plugins=(
     # Version control
     git
 
-    # Cloud & Infrastucture
+    # Cloud & Infrastructure
     docker
     docker-compose
     kubectl
@@ -47,7 +47,7 @@ plugins=(
 source $ZSH/oh-my-zsh.sh
 
 # Load Powerlevel10k
-source ~/.oh-my-zsh/custom/themes/powerlevel10k/powerlevel10k.zsh-theme
+source "$ZSH_CUSTOM/themes/powerlevel10k/powerlevel10k.zsh-theme"
 
 # Bind keys for history substring search
 bindkey '^[[A' history-substring-search-up

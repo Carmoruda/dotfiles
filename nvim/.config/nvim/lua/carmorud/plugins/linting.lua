@@ -10,6 +10,9 @@ return {
 			sh = { "shellcheck" }, -- Bash / shell scripts
 			dockerfile = { "hadolint" }, -- Dockerfiles
 			terraform = { "tflint" }, -- Terraform
+			css = { "stylelint" }, -- CSS
+			scss = { "stylelint" }, -- SCSS
+			["yaml.ansible"] = { "ansible_lint" }, -- Ansible
 		}
 
 		-- Run linting automatically when entering or saving a buffer

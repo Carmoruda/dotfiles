@@ -34,9 +34,7 @@ return {
 				markdown = { "prettier" },
 
 				-- Default fallback for all filetypes
-				["_"] = {
-					lsp_format = "fallback",
-				},
+				["_"] = { "trim_whitespace" },
 			},
 
 			-- Automatically format files when saving
