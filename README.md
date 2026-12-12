@@ -92,6 +92,29 @@ Make sure you have [Homebrew](https://brew.sh/) and [Git](https://git-scm.com/) 
 8. Open a new terminal to load the Zsh configuration.
 9. Open Neovim. [lazy.nvim](https://github.com/folke/lazy.nvim) installs the plugins on first start, and Mason installs the language servers, formatters and linters.
 
+## Neovim Language Tools
+
+[Mason](https://github.com/mason-org/mason.nvim) installs the language servers, formatters and linters listed in `plugins/lsp/mason.lua`. Mason builds some of them with other tools, so install the ones you need first, or those packages fail to install.
+
+| Needed tool                           | Used by                                                                                                                                               | Install                                 |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| `git`, `curl`, `unzip`, `tar`, `gzip` | Mason itself                                                                                                                                          | Included with macOS and the Xcode tools |
+| Node.js and `npm`                     | `bashls`, `dockerls`, `docker_compose_language_service`, `yamlls`, `html`, `cssls`, `jsonls`, `vtsls`, `eslint`, `ansiblels`, `prettier`, `stylelint` | `brew install node`                     |
+| Python 3 and `pip`                    | `basedpyright`, `ruff`, `clang-format`, `ansible-lint`                                                                                                | `brew install python`                   |
+| Java runtime                          | `google-java-format`, `java_language_server`                                                                                                          | `brew install openjdk`                  |
+| .NET SDK                              | `csharp_ls`, `csharpier`                                                                                                                              | `brew install dotnet`                   |
+| Go                                    | `dockerfmt`                                                                                                                                           | `brew install go`                       |
+| Terraform                             | `terraform_fmt` (formatting on save)                                                                                                                  | `brew install terraform`                |
+
+The other tools (`stylua`, `shfmt`, `shellcheck`, `hadolint`, `tflint`, `clangd`, `lua_ls`, `terraformls`) are single programs and need nothing extra.
+
+A few linters only run in some cases:
+
+- `ansible-lint` runs only on files Neovim detects as `yaml.ansible`, for example in a `playbooks/` folder.
+- `stylelint` needs a stylelint config file in the project, or it reports an error.
+
+Run `:Mason` to see what is installed and `:checkhealth mason` to see which requirements are missing.
+
 ## Repository Structure
 
 Each application is organized as an independent Stow package.
