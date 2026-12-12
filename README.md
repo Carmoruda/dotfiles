@@ -73,12 +73,16 @@ Make sure you have [Homebrew](https://brew.sh/) and [Git](https://git-scm.com/) 
 6. Use GNU Stow to link the configurations to their expected locations.
    1. First, perform a dry run to check for conflicts:
       ```bash
-      stow -n -v -t ~ nvim ghostty zsh brew
+      stow -n -v -t ~ nvim ghostty zsh
+      stow -n -v -t ~ --no-folding brew
       ```
    2. If there are no conflicts, create the links:
       ```bash
-      stow -v -t ~ nvim ghostty zsh brew
+      stow -v -t ~ nvim ghostty zsh
+      stow -v -t ~ --no-folding brew
       ```
+
+   `brew` uses `--no-folding` so Stow links `Brewfile` and `brew-up` one by one. Without it, Stow can link the whole `~/.local/etc` folder into this repository.
 
    The configurations will now be accessible through their usual paths (`~/.config/` for Neovim and Ghostty, `~/.zshrc` and `~/.p10k.zsh` for Zsh, `~/.local/` for the Homebrew files), while the actual files remain in `~/dotfiles/`.
 
@@ -93,6 +97,8 @@ The `brew` package links two files:
 | ------------------- | --------------------- | ----------------------------------------------------------------------- |
 | `Brewfile`          | `~/.local/etc/Brewfile` | The list of taps, casks and formulae, grouped into sections.            |
 | `brew-up`           | `~/.local/bin/brew-up`  | Installs, upgrades and cleans up the packages in the Brewfile.          |
+
+Use these files through their links in `~/.local`, not through the `~/dotfiles` folder. `brew-up` reads `~/.local/etc/Brewfile`. Both links point into `~/dotfiles/brew/`, so editing `~/.local/etc/Brewfile` changes the file in the repository, ready to commit. Only the first install (step 2 above) uses the path in `~/dotfiles`, because the links do not exist before Stow runs.
 
 `brew-up` becomes available once Stow has linked it into `~/.local/bin` and you open a new terminal. `.zshrc` adds that folder to your `PATH`. If the command is not found, check that `~/.local/bin/brew-up` exists and is executable (`chmod +x ~/dotfiles/brew/.local/bin/brew-up`).
 
