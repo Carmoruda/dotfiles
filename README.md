@@ -73,12 +73,12 @@ Make sure you have [Homebrew](https://brew.sh/) and [Git](https://git-scm.com/) 
 6. Use GNU Stow to link the configurations to their expected locations.
    1. First, perform a dry run to check for conflicts:
       ```bash
-      stow -n -v -t ~ nvim ghostty zsh
+      stow -n -v -t ~ nvim ghostty zsh fastfetch
       stow -n -v -t ~ --no-folding brew
       ```
    2. If there are no conflicts, create the links:
       ```bash
-      stow -v -t ~ nvim ghostty zsh
+      stow -v -t ~ nvim ghostty zsh fastfetch
       stow -v -t ~ --no-folding brew
       ```
 
@@ -93,10 +93,10 @@ Make sure you have [Homebrew](https://brew.sh/) and [Git](https://git-scm.com/) 
 
 The `brew` package links two files:
 
-| File                | Link                  | Purpose                                                                 |
-| ------------------- | --------------------- | ----------------------------------------------------------------------- |
-| `Brewfile`          | `~/.local/etc/Brewfile` | The list of taps, casks and formulae, grouped into sections.            |
-| `brew-up`           | `~/.local/bin/brew-up`  | Installs, upgrades and cleans up the packages in the Brewfile.          |
+| File       | Link                    | Purpose                                                        |
+| ---------- | ----------------------- | -------------------------------------------------------------- |
+| `Brewfile` | `~/.local/etc/Brewfile` | The list of taps, casks and formulae, grouped into sections.   |
+| `brew-up`  | `~/.local/bin/brew-up`  | Installs, upgrades and cleans up the packages in the Brewfile. |
 
 Use these files through their links in `~/.local`, not through the `~/dotfiles` folder. `brew-up` reads `~/.local/etc/Brewfile`. Both links point into `~/dotfiles/brew/`, so editing `~/.local/etc/Brewfile` changes the file in the repository, ready to commit. Only the first install (step 2 above) uses the path in `~/dotfiles`, because the links do not exist before Stow runs.
 
@@ -116,13 +116,13 @@ The script asks for your password once at the start, because some casks need `su
 
 [Mason](https://github.com/mason-org/mason.nvim) installs the language servers, formatters and linters listed in `plugins/lsp/mason.lua`. Mason builds some of them with other tools, so install the ones you need first, or those packages fail to install. The Brewfile already includes Node.js, Python, Java, .NET and `tfenv`, so step 2 of the installation covers them.
 
-| Needed tool                           | Used by                                                                                                                                               | Install                                 |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `git`, `curl`, `unzip`, `tar`, `gzip` | Mason itself                                                                                                                                          | Included with macOS and the Xcode tools |
-| Node.js and `npm`                     | `bashls`, `dockerls`, `docker_compose_language_service`, `yamlls`, `html`, `cssls`, `jsonls`, `vtsls`, `eslint`, `ansiblels`, `prettier`, `stylelint` | In the Brewfile: `node`                 |
-| Python 3 and `pip`                    | `basedpyright`, `ruff`, `clang-format`, `ansible-lint`                                                                                                | In the Brewfile: `python@3.15`          |
-| Java runtime                          | `google-java-format`                                                                                                          | In the Brewfile: `openjdk`              |
-| .NET SDK                              | `csharp_ls`, `csharpier`                                                                                                                              | In the Brewfile: `dotnet`               |
+| Needed tool                           | Used by                                                                                                                                               | Install                                                                   |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `git`, `curl`, `unzip`, `tar`, `gzip` | Mason itself                                                                                                                                          | Included with macOS and the Xcode tools                                   |
+| Node.js and `npm`                     | `bashls`, `dockerls`, `docker_compose_language_service`, `yamlls`, `html`, `cssls`, `jsonls`, `vtsls`, `eslint`, `ansiblels`, `prettier`, `stylelint` | In the Brewfile: `node`                                                   |
+| Python 3 and `pip`                    | `basedpyright`, `ruff`, `clang-format`, `ansible-lint`                                                                                                | In the Brewfile: `python@3.15`                                            |
+| Java runtime                          | `google-java-format`                                                                                                                                  | In the Brewfile: `openjdk`                                                |
+| .NET SDK                              | `csharp_ls`, `csharpier`                                                                                                                              | In the Brewfile: `dotnet`                                                 |
 | Terraform                             | `terraform_fmt` (formatting on save)                                                                                                                  | In the Brewfile: `tfenv`, then `tfenv install latest && tfenv use latest` |
 
 The other tools (`stylua`, `shfmt`, `shellcheck`, `hadolint`, `tflint`, `clangd`, `lua_ls`, `terraformls`) are single programs and need nothing extra.
