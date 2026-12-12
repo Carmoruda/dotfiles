@@ -15,56 +15,49 @@ set -o pipefail
 # FUNCTIONS
 # ------------------------------------------------------------------------------
 
-function _install {
-    echo "Running brew-bundle-install [1]"
-    brew bundle install --no-upgrade || true
-    echo "Running brew-bundle-install [2]"
-    brew bundle install --no-upgrade || true
-    echo "Running brew-bundle-install [3]"
-    brew bundle install --no-upgrade || return 1
+# Run a command and retry it if it fails. Stops at the first success.
+# Usage: _retry <command> [args...]
+function _retry {
+  local attempts=3
+  local attempt=1
 
-    return 0
-}
+  while true; do
+    echo "Running: $* [${attempt}/${attempts}]"
 
-function _upgrade {
-    echo "Running brew-upgrade [1]"
-    brew upgrade || true
-    echo "Running brew-upgrade [2]"
-    brew upgrade || true
-    echo "Running brew-upgrade [3]"
-    brew upgrade || return 1
-
-    return 0
-}
-
-function _cleanup {
-    echo "Running brew-autoremove [1]"
-    brew autoremove || true
-    echo "Running brew-autoremove [2]"
-    brew autoremove || true
-    echo "Running brew-autoremove [3]"
-    brew autoremove || return 1
-
-    if [[ "${prune}" -eq 1 ]]; then
-        echo "Running brew-bundle-cleanup [1]"
-        brew bundle cleanup --force --zap || true
-        echo "Running brew-bundle-cleanup [2]"
-        brew bundle cleanup --force --zap || true
-        echo "Running brew-bundle-cleanup [3]"
-        brew bundle cleanup --force --zap || return 1
-    else
-        echo "Running brew-bundle-cleanup (preview only, use --prune to remove)"
-        brew bundle cleanup || true
+    if "$@"; then
+      return 0
     fi
 
-    echo "Running brew-cleanup [1]"
-    brew cleanup --prune=all || true
-    echo "Running brew-cleanup [2]"
-    brew cleanup --prune=all || true
-    echo "Running brew-cleanup [3]"
-    brew cleanup --prune=all || return 1
+    if [[ "${attempt}" -ge "${attempts}" ]]; then
+      return 1
+    fi
 
-    return 0
+    attempt=$((attempt + 1))
+  done
+}
+
+# Install everything listed in the Brewfile
+function _install {
+  _retry brew bundle install --no-upgrade
+}
+
+# Upgrade the installed packages
+function _upgrade {
+  _retry brew upgrade
+}
+
+# Remove unused dependencies and old downloads
+function _cleanup {
+  _retry brew autoremove
+
+  if [[ "${prune}" -eq 1 ]]; then
+    _retry brew bundle cleanup --force --zap
+  else
+    echo "Running brew-bundle-cleanup (preview only, use --prune to remove)"
+    brew bundle cleanup || true
+  fi
+
+  _retry brew cleanup --prune=all
 }
 
 # ------------------------------------------------------------------------------
