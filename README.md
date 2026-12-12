@@ -20,7 +20,7 @@
 
 ## Overview
 
-This repository contains my personal macOS configuration files, also known as *dotfiles*.
+This repository contains my personal macOS configuration files, also known as _dotfiles_.
 
 The goal is to create a development environment that is efficient, minimal, and comfortable to use, while keeping the configurations organized, reproducible, and easy to maintain.
 
@@ -28,12 +28,12 @@ All configurations are managed with [GNU Stow](https://www.gnu.org/software/stow
 
 ## Configuration
 
-| Component | Software |
-|---|---|
-| **Operating System** | [macOS](https://www.apple.com/macos/) |
-| **Package Manager** | [Homebrew](https://brew.sh/) |
-| **Terminal Emulator** | [Ghostty](https://ghostty.org/) |
-| **Text Editor** | [Neovim](https://neovim.io/) |
+| Component             | Software                              |
+| --------------------- | ------------------------------------- |
+| **Operating System**  | [macOS](https://www.apple.com/macos/) |
+| **Package Manager**   | [Homebrew](https://brew.sh/)          |
+| **Terminal Emulator** | [Ghostty](https://ghostty.org/)       |
+| **Text Editor**       | [Neovim](https://neovim.io/)          |
 
 ## Installation
 
@@ -43,27 +43,27 @@ All configurations are managed with [GNU Stow](https://www.gnu.org/software/stow
 Make sure you have [Homebrew](https://brew.sh/) and [Git](https://git-scm.com/) installed.
 
 1. Install the required tools (Neovim 0.11 or newer is required):
-    ```bash
-    brew install neovim stow tree-sitter-cli ripgrep node
-    brew install --cask ghostty
-    ```
-    A C compiler and `make` are also needed (Xcode Command Line Tools: `xcode-select --install`). Neovim plugins use them to build `telescope-fzf-native` and LuaSnip's `jsregexp`. Node is used by `markdown-preview`.
+   ```bash
+   brew install neovim stow tree-sitter-cli ripgrep node jesseduffield/lazygit/lazygit
+   brew install --cask ghostty
+   ```
+   A C compiler and `make` are also needed (Xcode Command Line Tools: `xcode-select --install`). Neovim plugins use them to build `telescope-fzf-native` and LuaSnip's `jsregexp`. Node is used by `markdown-preview`.
 2. Clone the dotfiles into your home directory:
-    ```bash
-    git clone https://github.com/carmoruda/dotfiles.git ~/dotfiles
-    cd ~/dotfiles
-    ```
+   ```bash
+   git clone https://github.com/carmoruda/dotfiles.git ~/dotfiles
+   cd ~/dotfiles
+   ```
 3. Use GNU Stow to link the configurations to their expected locations.
-    1. First, perform a dry run to check for conflicts:
-        ```bash
-        stow -n -v -t ~ nvim ghostty
-        ```
-    2. If there are no conflicts, create the links:
-        ```bash
-        stow -v -t ~ nvim ghostty
-        ```
+   1. First, perform a dry run to check for conflicts:
+      ```bash
+      stow -n -v -t ~ nvim ghostty
+      ```
+   2. If there are no conflicts, create the links:
+      ```bash
+      stow -v -t ~ nvim ghostty
+      ```
 
-    The configurations will now be accessible through their usual paths in `~/.config/`, while the actual files remain in `~/dotfiles/`.
+   The configurations will now be accessible through their usual paths in `~/.config/`, while the actual files remain in `~/dotfiles/`.
 
 4. Open Neovim. [lazy.nvim](https://github.com/folke/lazy.nvim) installs the plugins on first start.
 
