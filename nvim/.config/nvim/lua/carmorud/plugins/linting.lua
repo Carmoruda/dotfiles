@@ -27,7 +27,7 @@ return {
 		-- Set keymaps
 		local keymap = vim.keymap
 
-		keymap.set("n", "<leader>ll", function()
+		keymap.set("n", "<leader>cl", function()
 			lint.try_lint()
 		end, {
 			desc = "Lint current file",
