@@ -33,6 +33,8 @@ brew "libxi"
 brew "open-mpi"
 
 # CLI tools
+brew "fish"
+brew "fisher"
 brew "fastfetch"
 brew "fd"
 brew "fzf"

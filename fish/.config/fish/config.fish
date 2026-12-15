@@ -11,6 +11,8 @@ end
 # Environment
 # -------------
 fish_add_path "$HOME/.local/bin"
+set -gx EDITOR nvim
+set -gx VISUAL nvim
 set -gx STM32CubeMX_PATH "/Applications/STMicroelectronics/STM32CubeMX.app/Contents/Resources"
 
 # --------
@@ -19,4 +21,7 @@ set -gx STM32CubeMX_PATH "/Applications/STMicroelectronics/STM32CubeMX.app/Conte
 if status is-interactive
     # Disable the default greeting
     set -g fish_greeting
+
+    # Set colour schema
+    fish_config theme choose catppuccin-mocha --color-theme=dark
 end
