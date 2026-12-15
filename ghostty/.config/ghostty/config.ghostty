@@ -8,7 +8,7 @@
 # Shell
 # ------------------------------------------------------------------------------
 # Run the system zsh as a login shell (loads ~/.zprofile and ~/.zlogin too)
-command = /bin/zsh -l
+command = /opt/homebrew/bin/fish -l
 
 # On SSH, copy Ghostty's terminfo to the remote host
 shell-integration-features = ssh-terminfo,ssh-env
@@ -57,7 +57,7 @@ copy-on-select = clipboard
 font-feature = +liga
 
 # contextual alternatives
-font-feature = +calt 
+font-feature = +calt
 
 # discretionary ligatures
 font-feature = +dlig
