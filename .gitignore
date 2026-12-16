@@ -14,9 +14,9 @@
 *.swp
 *.swo
 
-# Fish runtime state
-fish/.config/fish/fish_variables
-
-# Fisher-managed plugin files
-fish/.config/fish/functions/fisher.fish
-fish/.config/fish/functions/tide*.fish
+# Fish
+# Fish
+**/fish_variables
+**/fish/completions/
+**/fish/conf.d/
+**/fish/functions/
