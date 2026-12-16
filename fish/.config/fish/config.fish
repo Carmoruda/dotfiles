@@ -16,12 +16,15 @@ set -gx VISUAL nvim
 set -gx STM32CubeMX_PATH "/Applications/STMicroelectronics/STM32CubeMX.app/Contents/Resources"
 
 # --------
-# # Fish
+# Fish
 # --------
 if status is-interactive
     # Disable the default greeting
     set -g fish_greeting
 
     # Set colour schema
-    fish_config theme choose catppuccin-mocha --color-theme=dark
+    set -q fish_color_command; or fish_config theme choose catppuccin-mocha --color-theme=dark
 end
+
+# Added by AIM CLI
+set -gx PATH "$HOME/.aim/mcp-servers" $PATH
