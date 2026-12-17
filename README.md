@@ -33,13 +33,41 @@ All configurations are managed with [GNU Stow](https://www.gnu.org/software/stow
 | **Operating System**  | [macOS](https://www.apple.com/macos/)                                                                                     |
 | **Package Manager**   | [Homebrew](https://brew.sh/)                                                                                              |
 | **Terminal Emulator** | [Ghostty](https://ghostty.org/)                                                                                           |
-| **Shell**             | [Zsh](https://www.zsh.org/), [Oh My Zsh](https://ohmyz.sh/) and [Powerlevel10k](https://github.com/romkatv/powerlevel10k) |
+| **Shell**             | [Fish](https://fishshell.com/) and [Tide](https://github.com/IlanCosman/tide)                                             |
+| **Alternative Shell** | [Zsh](https://www.zsh.org/), [Oh My Zsh](https://ohmyz.sh/) and [Powerlevel10k](https://github.com/romkatv/powerlevel10k) |
 | **Text Editor**       | [Neovim](https://neovim.io/)                                                                                              |
 
 ## Installation
 
 > [!IMPORTANT]
 > These configurations are tailored to my personal setup. Review the files before installing them, and back up any existing configurations to avoid conflicts.
+
+### Quick install
+
+The `install.sh` script does the setup for you. It needs macOS and [Git](https://git-scm.com/). It installs [Homebrew](https://brew.sh/) if it is missing.
+
+```bash
+git clone https://github.com/carmoruda/dotfiles.git ~/dotfiles
+~/dotfiles/install.sh
+```
+
+The script asks before each step:
+
+1. Installs Homebrew, then Stow, Ghostty and Neovim if you want them. It can also run `brew-up`.
+2. Checks that GNU Stow works.
+3. Sets up Fish or Zsh and links its configuration. Fish also gets its plugins and theme. Zsh gets Oh My Zsh and plugins.
+4. Links the Ghostty configuration.
+5. Links the Neovim configuration and syncs the plugins with lazy.nvim.
+
+| Option         | Effect                                              |
+| -------------- | --------------------------------------------------- |
+| `--dry-run`    | Shows what would run and changes nothing.           |
+| `--yes`        | Answers yes to every question.                      |
+| `--shell fish` | Sets up Fish without asking. Also `zsh` and `none`. |
+
+If a file is in the way of a link, the script asks first. Then it moves the file to `<name>.bak-<date>`. It never deletes anything. Run `~/dotfiles/install.sh --dry-run` first to see every step.
+
+### Manual installation
 
 Make sure you have [Homebrew](https://brew.sh/) and [Git](https://git-scm.com/) installed.
 
@@ -48,46 +76,81 @@ Make sure you have [Homebrew](https://brew.sh/) and [Git](https://git-scm.com/) 
    git clone https://github.com/carmoruda/dotfiles.git ~/dotfiles
    cd ~/dotfiles
    ```
-2. Install the tools with the [Brewfile](brew/.local/etc/Brewfile). Review it first, because it lists my personal applications and fonts too:
+2. Install the tools with the `brew-up` script (see [Homebrew](#homebrew)). It installs everything in the [Brewfile](brew/.local/etc/Brewfile). Review the Brewfile first, because it lists my personal applications and fonts too. `brew-up` is a link made by Stow, so install Stow and link the `brew` package first:
+
    ```bash
-   brew bundle --file ~/dotfiles/brew/.local/etc/Brewfile
+   brew install stow
+   stow -v -t ~ --no-folding brew
+   ~/.local/bin/brew-up
    ```
-   This installs Neovim (0.11 or newer is required), Stow, Ghostty, Lazygit, `pygments` and the other tools. A C compiler and `make` are also needed (Xcode Command Line Tools: `xcode-select --install`). Neovim plugins use them to build `telescope-fzf-native` and LuaSnip's `jsregexp`. Node is used by `markdown-preview`, `pygments` by the Oh My Zsh `colorize` plugin, and Lazygit by the `<leader>gl` Neovim keymap.
-3. Install [Oh My Zsh](https://ohmyz.sh/) without replacing the `.zshrc` from this repository:
-   ```bash
-   sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --keep-zshrc
-   ```
-4. Install the Powerlevel10k theme and the custom Zsh plugins:
-   ```bash
-   git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
-   git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
-   git clone https://github.com/zsh-users/zsh-syntax-highlighting ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
-   git clone https://github.com/zsh-users/zsh-history-substring-search ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-history-substring-search
-   git clone --depth=1 https://github.com/marlonrichert/zsh-autocomplete.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autocomplete
-   ```
-5. Back up any existing `~/.zshrc` and `~/.p10k.zsh`, because Stow cannot replace real files:
-   ```bash
-   mv ~/.zshrc ~/.zshrc.bak
-   mv ~/.p10k.zsh ~/.p10k.zsh.bak
-   ```
-6. Use GNU Stow to link the configurations to their expected locations.
-   1. First, perform a dry run to check for conflicts:
-      ```bash
-      stow -n -v -t ~ nvim ghostty zsh fastfetch
-      stow -n -v -t ~ --no-folding brew
-      ```
-   2. If there are no conflicts, create the links:
-      ```bash
-      stow -v -t ~ nvim ghostty zsh fastfetch
-      stow -v -t ~ --no-folding brew
-      ```
 
    `brew` uses `--no-folding` so Stow links `Brewfile` and `brew-up` one by one. Without it, Stow can link the whole `~/.local/etc` folder into this repository.
 
-   The configurations will now be accessible through their usual paths (`~/.config/` for Neovim and Ghostty, `~/.zshrc` and `~/.p10k.zsh` for Zsh, `~/.local/` for the Homebrew files), while the actual files remain in `~/dotfiles/`.
+   This installs Neovim (0.11 or newer is required), Stow, Ghostty, Lazygit, `pygments` and the other tools. A C compiler and `make` are also needed (Xcode Command Line Tools: `xcode-select --install`). Neovim plugins use them to build `telescope-fzf-native` and LuaSnip's `jsregexp`. Node is used by `markdown-preview`, `pygments` by the Oh My Zsh `colorize` plugin, and Lazygit by the `<leader>gl` Neovim keymap.
 
-7. Open a new terminal to load the Zsh configuration. This also puts `~/.local/bin` on your `PATH`, so the `brew-up` command works (see [Homebrew](#homebrew)).
-8. Open Neovim. [lazy.nvim](https://github.com/folke/lazy.nvim) installs the plugins on first start, and Mason installs the language servers, formatters and linters.
+3. Prepare your shell. Pick Fish, Zsh or both.
+   1. Fish. Fish and fisher come with the Brewfile, so there is nothing to install. If you already have a `~/.config/fish` folder, move it away first, because Stow cannot replace it:
+      ```bash
+      mv ~/.config/fish ~/.config/fish.bak
+      ```
+   2. Zsh Install [Oh My Zsh](https://ohmyz.sh/) without replacing the `.zshrc` from this repository:
+      ```bash
+      sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --keep-zshrc
+      ```
+      1. Install the Powerlevel10k theme and the custom Zsh plugins:
+         ```bash
+         git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
+         git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+         git clone https://github.com/zsh-users/zsh-syntax-highlighting ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
+         git clone https://github.com/zsh-users/zsh-history-substring-search ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-history-substring-search
+         git clone --depth=1 https://github.com/marlonrichert/zsh-autocomplete.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/zsh-autocomplete
+         ```
+      2. Back up any existing `~/.zshrc` and `~/.p10k.zsh`, because Stow cannot replace real files:
+         ```bash
+         mv ~/.zshrc ~/.zshrc.bak
+         mv ~/.p10k.zsh ~/.p10k.zsh.bak
+         ```
+4. Use GNU Stow to link the other configurations to their expected locations. The `brew` package is already linked in step 2.
+   1. First, perform a dry run to check for conflicts:
+      ```bash
+      stow -n -v -t ~ nvim ghostty fastfetch fish zsh
+      ```
+   2. If there are no conflicts, create the links:
+      ```bash
+      stow -v -t ~ nvim ghostty fastfetch fish zsh
+      ```
+
+   The configurations will now be accessible through their usual paths (`~/.config/` for Neovim, Ghostty, Fastfetch and Fish, `~/.zshrc` and `~/.p10k.zsh` for Zsh, `~/.local/` for the Homebrew files), while the actual files remain in `~/dotfiles/`.
+
+5. Finish the shell setup.
+
+   1. Fish. Install the plugins from `fish_plugins`, save the theme and pick a prompt style. Run these in Fish:
+
+      ```fish
+      fisher update
+      fish_config theme save catppuccin-mocha --color-theme=dark
+      tide configure
+      ```
+
+      The `theme save` command asks before it overwrites the current colors. Answer `y`. See [Fish](#fish) for why these commands are not in the repository.
+
+   2. Zsh. Nothing more to do. Stow already linked your `.zshrc` and `.p10k.zsh`.
+
+6. Open a new terminal to load the shell configuration. Ghostty starts Fish (`command` in `config.ghostty`). To start Zsh instead, change it to `/bin/zsh -l`. A new terminal also puts `~/.local/bin` on your `PATH`, so the `brew-up` command works (see [Homebrew](#homebrew)).
+7. Open Neovim. [lazy.nvim](https://github.com/folke/lazy.nvim) installs the plugins on first start, and Mason installs the language servers, formatters and linters.
+
+## Fish
+
+The `fish` package links `~/.config/fish`. It holds two files:
+
+| File           | Purpose                                                                                          |
+| -------------- | ------------------------------------------------------------------------------------------------ |
+| `config.fish`  | Loads Homebrew, sets `PATH` and `EDITOR`, and turns off the greeting.                            |
+| `fish_plugins` | The plugin list for [fisher](https://github.com/jorgebucaran/fisher): fisher, Tide and autopair. |
+
+Fish also writes files into `~/.config/fish`: `fish_variables`, `functions/`, `completions/` and `conf.d/`. `.gitignore` keeps them out of the repository. `fish_variables` holds your theme and your Tide prompt settings. It can also hold any variable you set with `set -U`, such as a token, so never commit it.
+
+Because of this, a new computer needs the commands from step 5 of the manual installation once. The `install.sh` script runs the plugin and theme commands for you. You still run `tide configure` yourself.
 
 ## Homebrew
 
@@ -98,9 +161,9 @@ The `brew` package links two files:
 | `Brewfile` | `~/.local/etc/Brewfile` | The list of taps, casks and formulae, grouped into sections.   |
 | `brew-up`  | `~/.local/bin/brew-up`  | Installs, upgrades and cleans up the packages in the Brewfile. |
 
-Use these files through their links in `~/.local`, not through the `~/dotfiles` folder. `brew-up` reads `~/.local/etc/Brewfile`. Both links point into `~/dotfiles/brew/`, so editing `~/.local/etc/Brewfile` changes the file in the repository, ready to commit. Only the first install (step 2 above) uses the path in `~/dotfiles`, because the links do not exist before Stow runs.
+Use these files through their links in `~/.local`, not through the `~/dotfiles` folder. `brew-up` reads `~/.local/etc/Brewfile`. Both links point into `~/dotfiles/brew/`, so editing `~/.local/etc/Brewfile` changes the file in the repository, ready to commit. On a new computer, link the `brew` package with Stow first (step 2 of the installation), because the links do not exist before Stow runs.
 
-`brew-up` becomes available once Stow has linked it into `~/.local/bin` and you open a new terminal. `.zshrc` adds that folder to your `PATH`. If the command is not found, check that `~/.local/bin/brew-up` exists and is executable (`chmod +x ~/dotfiles/brew/.local/bin/brew-up`).
+`brew-up` becomes available once Stow has linked it into `~/.local/bin` and you open a new terminal. `.zshrc` and `config.fish` add that folder to your `PATH`. If the command is not found, check that `~/.local/bin/brew-up` exists and is executable (`chmod +x ~/dotfiles/brew/.local/bin/brew-up`).
 
 ```bash
 brew-up           # install, upgrade and clean up; previews what is not in the Brewfile
@@ -147,12 +210,22 @@ dotfiles/
 │       │   └── brew-up
 │       └── etc/
 │           └── Brewfile
+├── fastfetch/
+│   └── .config/
+│       └── fastfetch/
+│           └── config.jsonc
+├── fish/
+│   └── .config/
+│       └── fish/
+│           ├── config.fish
+│           └── fish_plugins
 ├── ghostty/
 │   └── .config/
 │       └── ghostty/
 │           ├── config.ghostty
 │           └── shaders/
 │               └── space.glsl
+├── install.sh
 ├── nvim/
 │   └── .config/
 │       └── nvim/
