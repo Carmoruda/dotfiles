@@ -11,7 +11,7 @@
 </div>
 
 <p align="center">
-    <img src="./assets/dotfiles.png" alt="Dotfiles thumbnail" width="80%"/>
+    <img src="./assets/dotfiles.png" alt="Dotfiles thumbnail"/>
 </p>
 
 This repository contains my personal macOS configuration files, also known as _dotfiles_. My goal for them was to create a development environment that is efficient, minimal and I'm confortable using.
