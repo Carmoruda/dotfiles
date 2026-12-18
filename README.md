@@ -10,6 +10,10 @@
   <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/carmoruda/dotfiles/main?logo=git&style=for-the-badge&color=a6e3a1&logoColor=D9E0EE&labelColor=1e1e2e">
 </div>
 
+<p align="center">
+    <img src="./assets/dotfiles.png" alt="Dotfiles thumbnail" width="80%"/>
+</p>
+
 This repository contains my personal macOS configuration files, also known as _dotfiles_. My goal for them was to create a development environment that is efficient, minimal and I'm confortable using.
 
 I manage all my configurations with [GNU Stow](https://www.gnu.org/software/stow/). Stow uses symbolic links to kep the files from this repository connected to their expected locations.
